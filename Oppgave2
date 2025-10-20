@@ -1,0 +1,147 @@
+package no.hvl.dat100.javel.oppgave2;
+
+public class MonthlyPower {
+
+    // a) print power usage for a month
+    public static double print_PowerUsage(double[][] usage) {
+
+        double total = 0;
+
+        for (int i = 0; i < usage.length; i++) {
+            for (int j = 0; j < usage[i].length; j++) {
+            System.out.printf("%2f", usage[i][j]);
+            }
+            System.out.println();
+        }
+return total;
+    }
+
+    // b) print power prices for a month
+    public static void print_PowerPrices(double[][] prices) {
+
+
+
+        for (int i = 0; i < prices.length; i++) {
+            for (int j = 0; j < prices[i].length; j++) {
+                System.out.printf("%2f", prices[i][j]);
+            }
+            System.out.println();
+
+            }
+
+        }
+
+
+
+    // c) compute total power usage for a month
+    public static double computePowerUsage(double[][] usage) {
+
+        double sum = 0;
+
+        for (int i = 0; i < usage.length; i++) {
+            for (int j = 0; j < usage[i].length; j++) {
+                sum += usage[i][j];
+            }
+        }
+
+
+
+        return sum;
+    }
+
+    // d) determine whether a given threshold in powerusage for the month has been exceeded
+    public static boolean exceedThreshold(double[][] powerusage, double threshold) {
+
+        boolean exceeded = false;
+        double usage = 0;
+
+
+        for (int i = 0; i < powerusage.length; i++) {
+            int j = 0;
+            while (j < powerusage[i].length) {
+                usage += powerusage[i][j];
+                j++;
+            }
+        }
+
+        if (usage > threshold) {
+            exceeded = true;
+
+        }
+
+
+
+
+        return exceeded;
+    }
+
+    // e) compute spot price
+    public static double computeSpotPrice(double[][] usage, double[][] prices) {
+
+        double price = 0;
+
+        for (int i = 0; i < prices.length; i++) {
+            for (int j = 0; j < prices[i].length; j++) {
+                price += usage[i][j] * prices [i][j];
+            }
+        }
+
+        return price;
+    }
+
+    // f) power support for the month
+    private static final double THRESHOLD = 0.9375;
+    private static final double PERCENTAGE = 0.9;
+
+    private static double getSupport(double usage, double price) {
+
+        double support = 0;
+
+        if (price > THRESHOLD) {
+            double over = price - THRESHOLD;
+            double dekket = over * PERCENTAGE;
+            support = price - dekket;
+
+        } else {
+            support =  price;
+
+
+        }
+
+        return support;
+
+    }
+
+    public static double computePowerSupport(double[][] usage, double[][] prices) {
+
+        double support = 0;
+
+        for (int i = 0; i < prices.length; i++) {
+            for (int j = 0; j < prices[i].length; j++) {
+                support += getSupport(usage[i][j], prices[i][j]);
+            }
+        }
+
+
+
+        return support;
+    }
+
+    // g) Norgesprice for the month
+    public static double computeNorgesPrice(double[][] usage) {
+
+        double price = 0;
+
+        for (double []use : usage) {
+            for (double usikker : use ) {
+
+            }
+        }
+
+
+
+
+
+        return price;
+    }
+}
